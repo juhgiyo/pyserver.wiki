@@ -1,4 +1,4 @@
-In order to create UDP object, you need first declare handler class as a subclass of `IUdpCallback`. The handler class must override below functions:
+In order to create UDP server object, you need first declare handler class as a subclass of `IUdpCallback`. The handler class must override below functions:
 
 ```python
 # def onStarted(self, server):
@@ -32,7 +32,7 @@ class EchoUdpHanlder(IUdpCallback):
         print 'Sent with status code ('+ srt(status)+')'
 ```
 
-After creating the handler class, the UDP object can be simply created as below:
+After creating the handler class, the UDP server object can be simply created as below:
 
 ```python
 port = 8080
