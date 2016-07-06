@@ -101,6 +101,25 @@ noDelay = True # If True, Nagle's algorithm is not used, otherwise use Nagle's A
 tcpServer = AsyncoreTcpServer(port, serverHandler , acceptor, bindAddr, noDelay)
 ```
 
+To send the data to the all client connected:
+
+```python
+for socket in tcpServer.getSockList():
+    socket.send('Hello There')
+```
+
+To stop the server and close all the connected clients:
+
+```python
+tcpServer.close()
+```
+
+To disconnect all the clients and keep the server running:
+
+```python
+tcpServer.shutdownAllClient()
+```
+
 This is it!
 
 _Also see [asyncoreTcpClient](https://github.com/juhgiyo/pyserver/wiki/asyncoreTcpClient/) to find out how to create a TCP client instance!_
