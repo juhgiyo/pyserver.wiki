@@ -1,1 +1,37 @@
-a
+In order to create TCP server object, you need first declare handler class/classes, which is/are subclass of ITcpSocketCallback, ITcpServerCallback, IAcceptor. The handler class must override below functions:
+
+```python
+from pyserver.network import *
+
+class TempHanlder(ITcpSocketCallback):
+    def __init__(self):
+        pass
+
+    # called when connected to the server
+    def onNewConnection(self, sock, err):
+        print 'Connected to the server'
+
+    # called when disconnected from the server
+    def onDisconnect(self, sock):
+        print 'Disconnected from the server'
+
+    # called when new packet arrived
+    def onReceived(self, sock, data):
+        print 'Received : '+str(data)
+
+    # called when packet is sent
+    def onSent(self, sock, status, data):
+        print 'Sent with status code ('+ srt(status)+')'
+```
+
+After creating the handler class, the TCP client can be simply created as below:
+
+```python
+hostname='111.222.333.444'
+port = 8080
+handler = TempHandler()
+noDelay = True # If True, Nagle's algorithm is not used, otherwise use Nagle's Algorithm
+tcpClient = AsyncoreTcpClient(hostname, port, handler, noDelay)
+```
+
+This is it!
