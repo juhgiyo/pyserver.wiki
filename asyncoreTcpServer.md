@@ -1,3 +1,5 @@
+_Read [asyncore](https://github.com/juhgiyo/pyserver/wiki/asyncoreUDP/) in prior to properly use the `pyserver`!_
+
 In order to create TCP server object, you need first declare handler class/classes, which is/are subclass of `ITcpSocketCallback`, `ITcpServerCallback`, `IAcceptor`. The handler class/classes must override below functions:
 
 To handle each socket packet transport, a subclass of `ITcpSocketCallback` must be implemented:
