@@ -48,6 +48,7 @@ tcpClient.send('Hello')
 ```
 
 To disconnect or close the connection:
+
 ```python
 tcpClient.close()
 ```
