@@ -1,10 +1,18 @@
-In order to create TCP server object, you need first declare handler class/classes, which is/are subclass of `ITcpSocketCallback`, `ITcpServerCallback`, `IAcceptor`. The handler class must override below functions:
+In order to create TCP server object, you need first declare handler class/classes, which is/are subclass of `ITcpSocketCallback`, `ITcpServerCallback`, `IAcceptor`. The handler class/classes must override below functions:
+
+To handle each socket packet transport, a subclass of `ITcpSocketCallback` must be implemented:
 
 ```python
+# def onNewConnection(self, sock, err):
+# def onDisconnect(self, sock):
+# def onReceived(self, sock, data):
+# def onSent(self, sock, status, data):
+
+# Sample implementation is as below:
+
 from pyserver.network import *
 
-# 
-class TempHanlder(ITcpSocketCallback):
+class TempSocketHanlder(ITcpSocketCallback):
     def __init__(self):
         pass
 
@@ -25,14 +33,71 @@ class TempHanlder(ITcpSocketCallback):
         print 'Sent with status code ('+ srt(status)+')'
 ```
 
-After creating the handler class, the TCP client can be simply created as below:
+To handle server activities, a subclass of `ITcpServerCallback` must be implemented:
 
 ```python
-hostname='111.222.333.444'
+# def onStarted(self, server):
+# def onAccepted(self, server, sock)
+# def onStopped(self, server):
+
+
+# Sample implementation is as below:
+
+from pyserver.network import *
+
+class TempServerHanlder(ITcpServerCallback):
+    def __init__(self):
+        pass
+
+    # called when server finished the initialization and started listening
+    def onStarted(self, server):
+        print 'The server is started'
+
+    # called when new client connected
+    # must return boolean : True to accept the connection otherwise reject
+    def onAccepted(self, server, sock)
+        print 'New socket is connected'
+
+    # called when the server is stopped listening and disconnect all the clients
+    def onStopped(self, server):
+        print 'The server is stopped
+```
+
+To handle newly connected socket, a subclass of `IAcceptor` must be implemented:
+
+```python
+# def onAccept(self, server, addr):
+# def getSocketCallback(self):
+
+# Sample implementation is as below:
+
+from pyserver.network import *
+
+class TempAcceptorHanlder(ITcpServerCallback):
+    def __init__(self):
+        pass
+
+    # called when new client connected
+    # must return boolean : True to accept the connection otherwise reject
+    def onAccept(self, server, addr):
+        return True # accept always
+
+    # called when the server accepted the client and ask for the handler
+    # Must return ITcpSocketCallback object
+    def getSocketCallback(self):
+        return TempSocketHanlder()
+```
+
+After creating the handler class/classes, the TCP server can be simply created as below:
+
+```python
 port = 8080
-handler = TempHandler()
+acceptor = TempAcceptorHanlder()
+serverHandler = TempServerHandler() 
+bindAddr ='' # '' if any of interface can be used, otherwise give IP address of the interface to use
 noDelay = True # If True, Nagle's algorithm is not used, otherwise use Nagle's Algorithm
-tcpClient = AsyncoreTcpClient(hostname, port, handler, noDelay)
+
+tcpServer = AsyncoreTcpServer(port, serverHandler , acceptor, bindAddr, noDelay)
 ```
 
 This is it!
