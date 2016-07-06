@@ -1,0 +1,12 @@
+Enum is a class to represent Enumeration as C# or C++
+
+The usage is simple as below:
+
+```python
+State = Enum(['SUCCESS','FAIL'])
+
+sentState = State.SUCCESS # sentState == int(0)
+
+if sentState == State.FAIL:
+   print 'Failed'
+```
