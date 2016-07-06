@@ -1,0 +1,83 @@
+In order to create Multicast server object, you need first declare handler class as a subclass of `IUdpCallback`. The handler class must override below functions:
+
+```python
+# def onStarted(self, server):
+# def onStopped(self, server):
+# def onReceived(self, server, addr, data):
+# def onSent(self, server, status, data):
+
+# Sample implementation is as below:
+
+from pyserver.network import *
+
+class EchoMulticastHanlder(IUdpCallback):
+    def __init__(self):
+        pass
+
+    # called when UDP server is started
+    def onStarted(self, server):
+        print 'Multicast Server is started'
+
+    # called when UDP server is stopped
+    def onStopped(self, server):
+        print 'Multicast Server is stopped'
+
+    # called when new packet arrived
+    def onReceived(self, server, addr, data):
+        print 'Received : '+str(data)
+        server.send(addr, server.port, data)
+
+    # called when packet is sent
+    def onSent(self, server, status, data):
+        print 'Sent with status code ('+ srt(status)+')'
+```
+
+After creating the handler class, the UDP server object can be simply created as below:
+
+```python
+port = 8080
+handler = EchoMulticastHanlder()
+ttl = 1            #      0 - restricted to the same host
+                   #      1 - restricted to the same subnet
+                   #     32 - restricted to the same site
+                   #     64 - restricted to the same region
+                   #    128 - restricted to the same continent
+                   #    255 - unrestricted in scope
+enableLoopBack = 1 # 1 enable loopback / 0 disable loopback
+bindAddr =''       # '' if any of interface can be used, otherwise give IP address of the interface to use
+                   # If bindAddr is omitted, then '' is used
+multicastServer = AsyncoreMulticast(port, handler, ttl, enableLoopBack, bindAddr)
+```
+
+To join multicast group (ex. 224.333.444.555):
+
+```python
+# - multicast address range: 224.0.0.0 - 239.255.255.255
+# - linux : route add 224.0.0.0 netmask 240.0.0.0 dev eth0 
+#          to enable multicast
+multicastServer.join('222.333.444.555')
+```
+
+To leave multicast group (ex. 224.333.444.555):
+
+```python
+multicastServer.leave('222.333.444.555')
+```
+
+To send a packet to the destination multicast group of '224.333.444.555:8080':
+
+```python
+# Must join '224.333.444.555' first
+# multicastServer.join('224.333.444.555')
+multicastServer.send('222.333.444.555', 8080, 'Hello Guys')
+```
+
+To stop the server:
+
+```python
+multicastServer.close()
+```
+
+This is it!
+
+_Also see [asyncoreUDP](https://github.com/juhgiyo/pyserver/wiki/asyncoreUDP/) to find out how to create a UDP server instance!_
