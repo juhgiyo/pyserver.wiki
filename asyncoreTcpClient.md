@@ -1,4 +1,4 @@
-In order to create TCP Client, you need first declare handler class as a subclass of ITcpSocketCallback. The handler class must override below functions:
+In order to create TCP client object, you need first declare handler class as a subclass of ITcpSocketCallback. The handler class must override below functions:
 
 ```python
 from pyserver.network import *
