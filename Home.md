@@ -9,7 +9,7 @@ The network module contains core network modules:
 - [UDP server : asyncoreUdp](https://github.com/juhgiyo/pyserver/wiki/asyncoreUdp)
 - [Multicast server : asyncoreMulticast](https://github.com/juhgiyo/pyserver/wiki/asyncoreMulticast)
 
-The util module contains some of the useful util classes:
+The util module contains some of the useful utility classes:
 
 - [Enum : enum](https://github.com/juhgiyo/pyserver/wiki/enum)
 - [OrEvent : orEvent](https://github.com/juhgiyo/pyserver/wiki/orEvent)
