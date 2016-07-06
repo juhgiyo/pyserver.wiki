@@ -41,6 +41,17 @@ noDelay = True # If True, Nagle's algorithm is not used, otherwise use Nagle's A
 tcpClient = AsyncoreTcpClient(hostname, port, handler, noDelay)
 ```
 
+To send a packet to the server:
+
+```python
+tcpClient.send('Hello')
+```
+
+To disconnect or close the connection:
+```python
+tcpClient.close()
+```
+
 This is it!
 
 _Also see [asyncoreTcpServer](https://github.com/juhgiyo/pyserver/wiki/asyncoreTcpServer/) to find out how to create a TCP server instance!_
