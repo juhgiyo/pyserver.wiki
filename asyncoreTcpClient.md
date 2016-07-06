@@ -10,7 +10,7 @@ In order to create TCP client object, you need first declare handler class as a 
 
 from pyserver.network import *
 
-class TempHanlder(ITcpSocketCallback):
+class EchoSocketHanlder(ITcpSocketCallback):
     def __init__(self):
         pass
 
@@ -25,6 +25,7 @@ class TempHanlder(ITcpSocketCallback):
     # called when new packet arrived
     def onReceived(self, sock, data):
         print 'Received : '+str(data)
+        sock.send(data)
 
     # called when packet is sent
     def onSent(self, sock, status, data):
@@ -36,7 +37,7 @@ After creating the handler class, the TCP client can be simply created as below:
 ```python
 hostname='111.222.333.444'
 port = 8080
-handler = TempHandler()
+handler = EchoSocketHandler()
 noDelay = True # If True, Nagle's algorithm is not used, otherwise use Nagle's Algorithm
 tcpClient = AsyncoreTcpClient(hostname, port, handler, noDelay)
 ```
