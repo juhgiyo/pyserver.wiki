@@ -1,3 +1,5 @@
+_Read [asyncore](https://github.com/juhgiyo/pyserver/wiki/asyncoreUDP/) in prior to properly use the `pyserver`!_
+
 In order to create UDP server object, you need first declare handler class as a subclass of `IUdpCallback`. The handler class must override below functions:
 
 ```python
