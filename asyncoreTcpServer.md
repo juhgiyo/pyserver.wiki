@@ -12,7 +12,7 @@ To handle each socket packet transport, a subclass of `ITcpSocketCallback` must 
 
 from pyserver.network import *
 
-class TempSocketHanlder(ITcpSocketCallback):
+class EchoSocketHanlder(ITcpSocketCallback):
     def __init__(self):
         pass
 
@@ -27,6 +27,7 @@ class TempSocketHanlder(ITcpSocketCallback):
     # called when new packet arrived
     def onReceived(self, sock, data):
         print 'Received : '+str(data)
+        sock.send(data)
 
     # called when packet is sent
     def onSent(self, sock, status, data):
@@ -45,7 +46,7 @@ To handle server activities, a subclass of `ITcpServerCallback` must be implemen
 
 from pyserver.network import *
 
-class TempServerHanlder(ITcpServerCallback):
+class EchoServerHanlder(ITcpServerCallback):
     def __init__(self):
         pass
 
@@ -73,7 +74,7 @@ To handle newly connected socket, a subclass of `IAcceptor` must be implemented:
 
 from pyserver.network import *
 
-class TempAcceptorHanlder(ITcpServerCallback):
+class EchoAcceptorHanlder(ITcpServerCallback):
     def __init__(self):
         pass
 
@@ -85,15 +86,15 @@ class TempAcceptorHanlder(ITcpServerCallback):
     # called when the server accepted the client and ask for the handler
     # Must return ITcpSocketCallback object
     def getSocketCallback(self):
-        return TempSocketHanlder()
+        return EchoSocketHanlder()
 ```
 
 After creating the handler class/classes, the TCP server can be simply created as below:
 
 ```python
 port = 8080
-acceptor = TempAcceptorHanlder()
-serverHandler = TempServerHandler() 
+acceptor = EchoAcceptorHanlder()
+serverHandler = EchoServerHandler() 
 bindAddr ='' # '' if any of interface can be used, otherwise give IP address of the interface to use
 noDelay = True # If True, Nagle's algorithm is not used, otherwise use Nagle's Algorithm
 
