@@ -95,7 +95,8 @@ After creating the handler class/classes, the TCP server can be simply created a
 port = 8080
 acceptor = EchoAcceptorHanlder()
 serverHandler = EchoServerHandler() 
-bindAddr ='' # '' if any of interface can be used, otherwise give IP address of the interface to use
+bindAddr =''  # '' if any of interface can be used, otherwise give IP address of the interface to use
+              # If bindAddr is omitted, then '' is used
 noDelay = True # If True, Nagle's algorithm is not used, otherwise use Nagle's Algorithm
 
 tcpServer = AsyncoreTcpServer(port, serverHandler , acceptor, bindAddr, noDelay)
