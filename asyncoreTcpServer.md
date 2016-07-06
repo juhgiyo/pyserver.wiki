@@ -16,15 +16,15 @@ class EchoSocketHanlder(ITcpSocketCallback):
     def __init__(self):
         pass
 
-    # called when connected to the server
+    # called when new client connected to the server
     def onNewConnection(self, sock, err):
-        print 'Connected to the server'
+        print 'New connection made'
 
-    # called when disconnected from the server
+    # called when the client disconnected
     def onDisconnect(self, sock):
-        print 'Disconnected from the server'
+        print 'Client disconnected'
 
-    # called when new packet arrived
+    # called when new packet arrived from the client
     def onReceived(self, sock, data):
         print 'Received : '+str(data)
         sock.send(data)
