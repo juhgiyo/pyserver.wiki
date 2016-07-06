@@ -1,6 +1,13 @@
 In order to create TCP client object, you need first declare handler class as a subclass of `ITcpSocketCallback`. The handler class must override below functions:
 
 ```python
+# def onNewConnection(self, sock, err):
+# def onDisconnect(self, sock):
+# def onReceived(self, sock, data):
+# def onSent(self, sock, status, data):
+
+# Sample implementation is as below:
+
 from pyserver.network import *
 
 class TempHanlder(ITcpSocketCallback):
