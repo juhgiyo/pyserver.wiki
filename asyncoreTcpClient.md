@@ -43,5 +43,4 @@ tcpClient = AsyncoreTcpClient(hostname, port, handler, noDelay)
 
 This is it!
 
-
 Also see [asyncoreTcpServer](https://github.com/juhgiyo/pyserver/wiki/asyncoreTcpServer/) to find out how to create a TCP server instance!
