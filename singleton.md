@@ -1,4 +1,4 @@
-pyserver also has a singleton container. When creating singleton class, it can be simply done by adding an annotation:
+`pyserver` also has a `singleton` container. When creating `singleton` class, it can be simply done by adding an annotation:
 
 ```python
 from pyserver.util import *
