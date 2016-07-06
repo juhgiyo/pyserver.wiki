@@ -54,10 +54,9 @@ class EchoServerHanlder(ITcpServerCallback):
     def onStarted(self, server):
         print 'The server is started'
 
-    # called when new client connected
-    # must return boolean : True to accept the connection otherwise reject
+    # called when new client accepted
     def onAccepted(self, server, sock)
-        print 'New socket is connected'
+        print 'New socket is accepted'
 
     # called when the server is stopped listening and disconnect all the clients
     def onStopped(self, server):
