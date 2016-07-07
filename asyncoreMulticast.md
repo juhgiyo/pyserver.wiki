@@ -61,16 +61,16 @@ bindAddr =''       # '' if any of interface can be used, otherwise give IP addre
 multicastServer = AsyncoreMulticast(port, handler, ttl, enableLoopBack, bindAddr)
 ```
 
-To join multicast group (ex. 224.333.444.555):
+To join multicast group (ex. 224.255.255.255):
 
 ```python
 # - multicast address range: 224.0.0.0 - 239.255.255.255
-# - linux : route add 224.0.0.0 netmask 240.0.0.0 dev eth0 
+# - linux : route add -net 224.0.0.0 netmask 240.0.0.0 dev eth0 
 #          to enable multicast
-multicastServer.join('224.333.444.555')
+multicastServer.join('224.255.255.255')
 ```
 
-To leave multicast group (ex. 224.333.444.555):
+To leave multicast group (ex. 224.255.255.255):
 
 ```python
 multicastServer.leave('224.333.444.555')
@@ -79,9 +79,9 @@ multicastServer.leave('224.333.444.555')
 To send a packet to the destination multicast group of '224.333.444.555:8080':
 
 ```python
-# Must join '224.333.444.555' first
-# multicastServer.join('224.333.444.555')
-multicastServer.send('224.333.444.555', 8080, 'Hello Guys')
+# Must join '224.255.255.255' first
+# multicastServer.join('224.255.255.255')
+multicastServer.send('224.255.255.255', 8080, 'Hello Guys')
 ```
 
 To stop the server:
