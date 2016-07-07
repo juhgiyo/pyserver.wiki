@@ -1,6 +1,6 @@
 _Read [asyncore](https://github.com/juhgiyo/pyserver/wiki/asyncoreUDP/) in prior to properly use the `pyserver`!_
 
-In order to create TCP client object, you need first declare handler class as a subclass of `ITcpSocketCallback`. The handler class must override below functions:
+In order to create TCP client object, you need first declare handler class as a subclass of `ITcpSocketCallback`. The handler class can override below functions:
 
 ```python
 # def onNewConnection(self, sock, err):
