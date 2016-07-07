@@ -1,12 +1,14 @@
 _Read [asyncore](https://github.com/juhgiyo/pyserver/wiki/asyncoreUDP/) in prior to properly use the `pyserver`!_
 
-In order to create Multicast server object, you need first declare handler class as a subclass of `IUdpCallback`. The handler class must override below functions:
+In order to create Multicast server object, you need first declare handler class as a subclass of `IUdpCallback`. The handler class can override below functions:
 
 ```python
 # def onStarted(self, server):
 # def onStopped(self, server):
 # def onReceived(self, server, addr, data):
 # def onSent(self, server, status, data):
+# def onJoin(self, server, multicastAddress):
+# def onLeave(self, server, multicastAddress):
 
 # Sample implementation is as below:
 
@@ -32,6 +34,14 @@ class EchoMulticastHanlder(IUdpCallback):
     # called when packet is sent
     def onSent(self, server, status, data):
         print 'Sent with status code ('+ srt(status)+')'
+
+    # called when joined to a multicast group
+    def onJoin(self, server, multicastAddress):
+        print 'Joined '+ multicastAddress
+
+    # called when left from a multicast group
+    def onLeave(self, server, multicastAddress):
+        print 'Left '+ multicastAddress
 ```
 
 After creating the handler class, the UDP server object can be simply created as below:
