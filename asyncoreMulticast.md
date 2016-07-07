@@ -55,7 +55,7 @@ ttl = 1            #      0 - restricted to the same host
                    #     64 - restricted to the same region
                    #    128 - restricted to the same continent
                    #    255 - unrestricted in scope
-enableLoopBack = 1 # 1 enable loopback / 0 disable loopback
+enableLoopBack = True # True enable loopback / False disable loopback
 bindAddr =''       # '' if any of interface can be used, otherwise give IP address of the interface to use
                    # If bindAddr is omitted, then '' is used
 multicastServer = AsyncoreMulticast(port, handler, ttl, enableLoopBack, bindAddr)
