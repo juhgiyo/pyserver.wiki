@@ -33,7 +33,7 @@ class EchoMulticastHanlder(IUdpCallback):
 
     # called when packet is sent
     def onSent(self, server, status, data):
-        print 'Sent with status code ('+ srt(status)+')'
+        print 'Sent with status code ('+ str(status)+')'
 
     # called when joined to a multicast group
     def onJoin(self, server, multicastAddress):
