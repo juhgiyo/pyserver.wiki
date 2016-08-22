@@ -31,7 +31,7 @@ class EchoSocketHanlder(ITcpSocketCallback):
 
     # called when packet is sent
     def onSent(self, sock, status, data):
-        print 'Sent with status code ('+ srt(status)+')'
+        print 'Sent with status code ('+ str(status)+')'
 ```
 
 After creating the handler class, the TCP client can be simply created as below:
