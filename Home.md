@@ -1,6 +1,7 @@
 Welcome to the `pyserver` wiki!
 
 `pyserver` is implemented in two parts, `network` and `util`.
+
 `pyserver` works best with [pyserialize](https://github.com/juhgiyo/pyserialize)
 
 The network module contains core network modules:
