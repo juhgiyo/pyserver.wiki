@@ -5,10 +5,10 @@ In order to create TCP server object, you need first declare handler class/class
 To handle each socket packet transport, a subclass of `ITcpSocketCallback` must be implemented:
 
 ```python
-# def onNewConnection(self, sock, err):
-# def onDisconnect(self, sock):
-# def onReceived(self, sock, data):
-# def onSent(self, sock, status, data):
+# def on_newconnection(self, sock, err):
+# def on_disconnect(self, sock):
+# def on_received(self, sock, data):
+# def on_sent(self, sock, status, data):
 
 # Sample implementation is as below:
 
@@ -19,29 +19,29 @@ class EchoSocketHanlder(ITcpSocketCallback):
         pass
 
     # called when new client connected to the server
-    def onNewConnection(self, sock, err):
+    def on_newconnection(self, sock, err):
         print 'New connection made'
 
     # called when the client disconnected
-    def onDisconnect(self, sock):
+    def on_disconnect(self, sock):
         print 'Client disconnected'
 
     # called when new packet arrived from the client
-    def onReceived(self, sock, data):
+    def on_received(self, sock, data):
         print 'Received : '+str(data)
         sock.send(data)
 
     # called when packet is sent
-    def onSent(self, sock, status, data):
+    def on_sent(self, sock, status, data):
         print 'Sent with status code ('+ srt(status)+')'
 ```
 
 To handle server activities, a subclass of `ITcpServerCallback` must be implemented:
 
 ```python
-# def onStarted(self, server):
-# def onAccepted(self, server, sock)
-# def onStopped(self, server):
+# def on_started(self, server):
+# def on_accepted(self, server, sock)
+# def on_stopped(self, server):
 
 
 # Sample implementation is as below:
@@ -53,15 +53,15 @@ class EchoServerHanlder(ITcpServerCallback):
         pass
 
     # called when server finished the initialization and started listening
-    def onStarted(self, server):
+    def on_started(self, server):
         print 'The server is started'
 
     # called when new client accepted
-    def onAccepted(self, server, sock)
+    def on_accepted(self, server, sock)
         print 'New socket is accepted'
 
     # called when the server is stopped listening and disconnect all the clients
-    def onStopped(self, server):
+    def on_stopped(self, server):
         print 'The server is stopped
 ```
 
@@ -81,12 +81,12 @@ class EchoAcceptorHanlder(ITcpServerCallback):
 
     # called when new client connected
     # must return boolean : True to accept the connection otherwise reject
-    def onAccept(self, server, addr):
+    def on_accept(self, server, addr):
         return True # accept always
 
     # called when the server accepted the client and ask for the handler
     # Must return ITcpSocketCallback object
-    def getSocketCallback(self):
+    def get_socket_callback(self):
         return EchoSocketHanlder()
 ```
 
@@ -106,7 +106,7 @@ tcpServer = AsyncoreTcpServer(port, serverHandler , acceptor, bindAddr, noDelay)
 To send the data to the all client connected:
 
 ```python
-for socket in tcpServer.getSockList():
+for socket in tcpServer.get_socket_list():
     socket.send('Hello There')
 ```
 
@@ -119,7 +119,7 @@ tcpServer.close()
 To disconnect all the clients and keep the server running:
 
 ```python
-tcpServer.shutdownAllClient()
+tcpServer.shutdown_all()
 ```
 
 This is it!
