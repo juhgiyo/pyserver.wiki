@@ -28,12 +28,12 @@ class EchoSocketHanlder(ITcpSocketCallback):
 
     # called when new packet arrived from the client
     def on_received(self, sock, data):
-        print 'Received : '+str(data)
+        print 'Received : ' + str(data)
         sock.send(data)
 
     # called when packet is sent
     def on_sent(self, sock, status, data):
-        print 'Sent with status code ('+ srt(status)+')'
+        print 'Sent with status code (' + srt(status) + ')'
 ```
 
 To handle server activities, a subclass of `ITcpServerCallback` must be implemented:
@@ -68,8 +68,8 @@ class EchoServerHanlder(ITcpServerCallback):
 To handle newly connected socket, a subclass of `IAcceptor` must be implemented:
 
 ```python
-# def onAccept(self, server, addr):
-# def getSocketCallback(self):
+# def on_accept(self, server, addr):
+# def get_socket_callback(self):
 
 # Sample implementation is as below:
 
@@ -96,7 +96,7 @@ After creating the handler class/classes, the TCP server can be simply created a
 port = 8080
 acceptor = EchoAcceptorHanlder()
 server_handler = EchoServerHandler() 
-bind_addr =''  # '' if any of interface can be used, otherwise give IP address of the interface to use
+bind_addr = ''  # '' if any of interface can be used, otherwise give IP address of the interface to use
               # If bindAddr is omitted, then '' is used
 no_delay = True # If True, Nagle's algorithm is not used, otherwise use Nagle's Algorithm
 
