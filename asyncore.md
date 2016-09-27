@@ -12,6 +12,6 @@ from pyserver.network import *
 ...
 
 # When terminating the application
-AsyncoreController.Instance().stop()
-AsyncoreController.Instance().join()
+AsyncoreController.instance().stop()
+AsyncoreController.instance().join()
 ```
