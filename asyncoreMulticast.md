@@ -28,20 +28,20 @@ class EchoMulticastHanlder(IUdpCallback):
 
     # called when new packet arrived
     def on_received(self, server, addr, data):
-        print 'Received : '+str(data)
+        print 'Received : ' + str(data)
         server.send(addr, server.port, data)
 
     # called when packet is sent
     def on_sent(self, server, status, data):
-        print 'Sent with status code ('+ str(status)+')'
+        print 'Sent with status code (' + str(status) + ')'
 
     # called when joined to a multicast group
     def on_join(self, server, multicast_addr):
-        print 'Joined '+ multicast_addr
+        print 'Joined ' + multicast_addr
 
     # called when left from a multicast group
     def on_leave(self, server, multicast_addr):
-        print 'Left '+ multicast_addr
+        print 'Left ' + multicast_addr
 ```
 
 After creating the handler class, the UDP server object can be simply created as below:
