@@ -14,7 +14,7 @@ class TempSingletonClass(object):
 
 ...
 
-TempSingletonClass.Instance().touch() # 'Hello World'
+TempSingletonClass.instance().touch() # 'Hello World'
 ```
 
 _* Note that the Singleton class must not have any mandatory argument for the contructor!_
