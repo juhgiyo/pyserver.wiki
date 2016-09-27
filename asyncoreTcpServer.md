@@ -95,31 +95,31 @@ After creating the handler class/classes, the TCP server can be simply created a
 ```python
 port = 8080
 acceptor = EchoAcceptorHanlder()
-serverHandler = EchoServerHandler() 
-bindAddr =''  # '' if any of interface can be used, otherwise give IP address of the interface to use
+server_handler = EchoServerHandler() 
+bind_addr =''  # '' if any of interface can be used, otherwise give IP address of the interface to use
               # If bindAddr is omitted, then '' is used
-noDelay = True # If True, Nagle's algorithm is not used, otherwise use Nagle's Algorithm
+no_delay = True # If True, Nagle's algorithm is not used, otherwise use Nagle's Algorithm
 
-tcpServer = AsyncoreTcpServer(port, serverHandler , acceptor, bindAddr, noDelay)
+tcp_server = AsyncoreTcpServer(port, server_handler, acceptor, bind_addr, no_delay)
 ```
 
 To send the data to the all client connected:
 
 ```python
-for socket in tcpServer.get_socket_list():
+for socket in tcp_server.get_socket_list():
     socket.send('Hello There')
 ```
 
 To stop the server and close all the connected clients:
 
 ```python
-tcpServer.close()
+tcp_server.close()
 ```
 
 To disconnect all the clients and keep the server running:
 
 ```python
-tcpServer.shutdown_all()
+tcp_server.shutdown_all()
 ```
 
 This is it!
