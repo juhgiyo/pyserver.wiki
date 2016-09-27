@@ -26,18 +26,18 @@ class EchoSocketHanlder(ITcpSocketCallback):
 
     # called when new packet arrived
     def on_received(self, sock, data):
-        print 'Received : '+str(data)
+        print 'Received : ' + str(data)
         sock.send(data)
 
     # called when packet is sent
     def on_sent(self, sock, status, data):
-        print 'Sent with status code ('+ str(status)+')'
+        print 'Sent with status code (' + str(status) + ')'
 ```
 
 After creating the handler class, the TCP client can be simply created as below:
 
 ```python
-hostname='111.222.333.444'
+hostname = '111.222.333.444'
 port = 8080
 handler = EchoSocketHandler()
 no_delay = True # If True, Nagle's algorithm is not used, otherwise use Nagle's Algorithm
