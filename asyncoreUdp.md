@@ -3,10 +3,10 @@ _Read [asyncore](https://github.com/juhgiyo/pyserver/wiki/asyncoreUDP/) in prior
 In order to create UDP server object, you need first declare handler class as a subclass of `IUdpCallback`. The handler class can override below functions:
 
 ```python
-# def onStarted(self, server):
-# def onStopped(self, server):
-# def onReceived(self, server, addr, data):
-# def onSent(self, server, status, data):
+# def on_started(self, server):
+# def on_stopped(self, server):
+# def on_received(self, server, addr, data):
+# def on_sent(self, server, status, data):
 
 # Sample implementation is as below:
 
@@ -17,21 +17,21 @@ class EchoUdpHanlder(IUdpCallback):
         pass
 
     # called when UDP server is started
-    def onStarted(self, server):
+    def on_started(self, server):
         print 'UDP Server is started'
 
     # called when UDP server is stopped
-    def onStopped(self, server):
+    def on_stopped(self, server):
         print 'UDP Server is stopped'
 
     # called when new packet arrived
-    def onReceived(self, server, addr, data):
-        print 'Received : '+str(data)
+    def on_received(self, server, addr, data):
+        print 'Received : ' + str(data)
         server.send(addr, server.port, data)
 
     # called when packet is sent
-    def onSent(self, server, status, data):
-        print 'Sent with status code ('+ srt(status)+')'
+    def on_sent(self, server, status, data):
+        print 'Sent with status code (' + srt(status) + ')'
 ```
 
 After creating the handler class, the UDP server object can be simply created as below:
@@ -39,21 +39,21 @@ After creating the handler class, the UDP server object can be simply created as
 ```python
 port = 8080
 handler = EchoUdpHanlder()
-bindAddr =''  # '' if any of interface can be used, otherwise give IP address of the interface to use
+bind_addr =''  # '' if any of interface can be used, otherwise give IP address of the interface to use
               # If bindAddr is omitted, then '' is used
-udpServer = AsyncoreUDP(port, handler, bindAddr)
+udp_server = AsyncoreUDP(port, handler, bind_addr)
 ```
 
 To send a packet to the destination of '222.333.444.555:8080':
 
 ```python
-udpServer.send('222.333.444.555.', 8080, 'Hello There')
+udp_server.send('222.333.444.555.', 8080, 'Hello There')
 ```
 
 To stop the server:
 
 ```python
-udpServer.close()
+udp_server.close()
 ```
 
 This is it!
