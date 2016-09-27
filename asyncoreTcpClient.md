@@ -3,10 +3,10 @@ _Read [asyncore](https://github.com/juhgiyo/pyserver/wiki/asyncoreUDP/) in prior
 In order to create TCP client object, you need first declare handler class as a subclass of `ITcpSocketCallback`. The handler class can override below functions:
 
 ```python
-# def onNewConnection(self, sock, err):
-# def onDisconnect(self, sock):
-# def onReceived(self, sock, data):
-# def onSent(self, sock, status, data):
+# def on_newconnection(self, sock, err):
+# def on_disconnect(self, sock):
+# def on_received(self, sock, data):
+# def on_sent(self, sock, status, data):
 
 # Sample implementation is as below:
 
@@ -17,20 +17,20 @@ class EchoSocketHanlder(ITcpSocketCallback):
         pass
 
     # called when connected to the server
-    def onNewConnection(self, sock, err):
+    def on_newconnection(self, sock, err):
         print 'Connected to the server'
 
     # called when disconnected from the server
-    def onDisconnect(self, sock):
+    def on_disconnect(self, sock):
         print 'Disconnected from the server'
 
     # called when new packet arrived
-    def onReceived(self, sock, data):
+    def on_received(self, sock, data):
         print 'Received : '+str(data)
         sock.send(data)
 
     # called when packet is sent
-    def onSent(self, sock, status, data):
+    def on_sent(self, sock, status, data):
         print 'Sent with status code ('+ str(status)+')'
 ```
 
@@ -40,20 +40,20 @@ After creating the handler class, the TCP client can be simply created as below:
 hostname='111.222.333.444'
 port = 8080
 handler = EchoSocketHandler()
-noDelay = True # If True, Nagle's algorithm is not used, otherwise use Nagle's Algorithm
-tcpClient = AsyncoreTcpClient(hostname, port, handler, noDelay)
+no_delay = True # If True, Nagle's algorithm is not used, otherwise use Nagle's Algorithm
+tcp_client = AsyncoreTcpClient(hostname, port, handler, no_delay)
 ```
 
 To send a packet to the server:
 
 ```python
-tcpClient.send('Hello')
+tcp_client.send('Hello')
 ```
 
 To disconnect or close the connection:
 
 ```python
-tcpClient.close()
+tcp_client.close()
 ```
 
 This is it!
