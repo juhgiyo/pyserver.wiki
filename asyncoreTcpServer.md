@@ -62,7 +62,7 @@ class EchoServerHanlder(ITcpServerCallback):
 
     # called when the server is stopped listening and disconnect all the clients
     def on_stopped(self, server):
-        print 'The server is stopped
+        print 'The server is stopped'
 ```
 
 To handle newly connected socket, a subclass of `IAcceptor` must be implemented:
