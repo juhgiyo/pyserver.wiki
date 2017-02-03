@@ -75,7 +75,7 @@ To handle newly connected socket, a subclass of `IAcceptor` must be implemented:
 
 from pyserver.network import *
 
-class EchoAcceptorHanlder(ITcpServerCallback):
+class EchoAcceptorHanlder(IAcceptor):
     def __init__(self):
         pass
 
