@@ -122,7 +122,7 @@ To disconnect all the clients and keep the server running:
 tcp_server.shutdown_all()
 ```
 
-### Using single handler object to handle every socket
+### Using single handler object to handle every socket request
 
 To handle every connected sockets with a single handler object then subclass of `IAcceptor` can be implemented as below:
 
