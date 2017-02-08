@@ -122,10 +122,9 @@ To disconnect all the clients and keep the server running:
 tcp_server.shutdown_all()
 ```
 
-## Using single handler object to handle every socket
+### Using single handler object to handle every socket
 
-
-To handle newly connected socket, a subclass of `IAcceptor` must be implemented:
+To handle every connected sockets with a single handler object then subclass of `IAcceptor` can be implemented as below:
 
 ```python
 # def on_accept(self, server, addr):
@@ -137,7 +136,7 @@ from pyserver.network import *
 
 class EchoAcceptorHanlder(IAcceptor):
     def __init__(self):
-        pass
+        self.handler=EchoSocketHanlder()
 
     # called when new client connected
     # must return boolean : True to accept the connection otherwise reject
@@ -147,7 +146,7 @@ class EchoAcceptorHanlder(IAcceptor):
     # called when the server accepted the client and ask for the handler
     # Must return ITcpSocketCallback object
     def get_socket_callback(self):
-        return EchoSocketHanlder()
+        return self.handler
 ```
 
 This is it!
