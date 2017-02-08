@@ -122,6 +122,34 @@ To disconnect all the clients and keep the server running:
 tcp_server.shutdown_all()
 ```
 
+## Using single handler object to handle every socket
+
+
+To handle newly connected socket, a subclass of `IAcceptor` must be implemented:
+
+```python
+# def on_accept(self, server, addr):
+# def get_socket_callback(self):
+
+# Sample implementation is as below:
+
+from pyserver.network import *
+
+class EchoAcceptorHanlder(IAcceptor):
+    def __init__(self):
+        pass
+
+    # called when new client connected
+    # must return boolean : True to accept the connection otherwise reject
+    def on_accept(self, server, addr):
+        return True # accept always
+
+    # called when the server accepted the client and ask for the handler
+    # Must return ITcpSocketCallback object
+    def get_socket_callback(self):
+        return EchoSocketHanlder()
+```
+
 This is it!
 
 _Also see [asyncoreTcpClient](https://github.com/juhgiyo/pyserver/wiki/asyncoreTcpClient/) to find out how to create a TCP client instance!_
