@@ -1,4 +1,4 @@
-_Read [asyncore](https://github.com/juhgiyo/pyserver/wiki/asyncoreUDP/) in prior to properly use the `pyserver`!_
+_Read [asyncore](https://github.com/juhgiyo/pyserver/wiki/asyncore/) in prior to properly use the `pyserver`!_
 
 In order to create Multicast server object, you need first declare handler class as a subclass of `IUdpCallback`. The handler class can override below functions:
 
@@ -58,7 +58,7 @@ ttl = 1            #      0 - restricted to the same host
 enable_loopBack = True # True enable loopback / False disable loopback
 bind_addr =''       # '' if any of interface can be used, otherwise give IP address of the interface to use
                    # If bindAddr is omitted, then '' is used
-multicast_server = AsyncoreMulticast(port, handler, ttl, enable_loopback, bind_addr)
+multicast_server = AsyncMulticast(port, handler, ttl, enable_loopback, bind_addr)
 ```
 
 To join multicast group (ex. 224.255.255.255):
@@ -92,4 +92,4 @@ multicast_server.close()
 
 This is it!
 
-_Also see [asyncoreUDP](https://github.com/juhgiyo/pyserver/wiki/asyncoreUDP/) to find out how to create a UDP server instance!_
+_Also see [asyncUDP](https://github.com/juhgiyo/pyserver/wiki/asyncUDP/) to find out how to create a UDP server instance!_
