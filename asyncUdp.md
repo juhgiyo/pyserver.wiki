@@ -1,4 +1,4 @@
-_Read [asyncore](https://github.com/juhgiyo/pyserver/wiki/asyncoreUDP/) in prior to properly use the `pyserver`!_
+_Read [asyncore](https://github.com/juhgiyo/pyserver/wiki/asyncore/) in prior to properly use the `pyserver`!_
 
 In order to create UDP server object, you need first declare handler class as a subclass of `IUdpCallback`. The handler class can override below functions:
 
@@ -41,7 +41,7 @@ port = 8080
 handler = EchoUdpHanlder()
 bind_addr =''  # '' if any of interface can be used, otherwise give IP address of the interface to use
               # If bindAddr is omitted, then '' is used
-udp_server = AsyncoreUDP(port, handler, bind_addr)
+udp_server = AsyncUDP(port, handler, bind_addr)
 ```
 
 To send a packet to the destination of '222.333.444.555:8080':
@@ -58,4 +58,4 @@ udp_server.close()
 
 This is it!
 
-_Also see [asyncoreMulticast](https://github.com/juhgiyo/pyserver/wiki/asyncoreMulticast/) to find out how to create a UDP Multicast server instance!_
+_Also see [asyncMulticast](https://github.com/juhgiyo/pyserver/wiki/asyncMulticast/) to find out how to create a UDP Multicast server instance!_
