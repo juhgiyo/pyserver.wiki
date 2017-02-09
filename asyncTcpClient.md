@@ -1,4 +1,4 @@
-_Read [asyncore](https://github.com/juhgiyo/pyserver/wiki/asyncoreUDP/) in prior to properly use the `pyserver`!_
+_Read [asyncore](https://github.com/juhgiyo/pyserver/wiki/asyncore/) in prior to properly use the `pyserver`!_
 
 In order to create TCP client object, you need first declare handler class as a subclass of `ITcpSocketCallback`. The handler class can override below functions:
 
@@ -41,7 +41,7 @@ hostname = '111.222.333.444'
 port = 8080
 handler = EchoSocketHandler()
 no_delay = True # If True, Nagle's algorithm is not used, otherwise use Nagle's Algorithm
-tcp_client = AsyncoreTcpClient(hostname, port, handler, no_delay)
+tcp_client = AsyncTcpClient(hostname, port, handler, no_delay)
 ```
 
 To send a packet to the server:
@@ -58,4 +58,4 @@ tcp_client.close()
 
 This is it!
 
-_Also see [asyncoreTcpServer](https://github.com/juhgiyo/pyserver/wiki/asyncoreTcpServer/) to find out how to create a TCP server instance!_
+_Also see [asyncTcpServer](https://github.com/juhgiyo/pyserver/wiki/asyncTcpServer/) to find out how to create a TCP server instance!_
