@@ -1,4 +1,4 @@
-_Read [asyncore](https://github.com/juhgiyo/pyserver/wiki/asyncoreUDP/) in prior to properly use the `pyserver`!_
+_Read [asyncore](https://github.com/juhgiyo/pyserver/wiki/asyncore/) in prior to properly use the `pyserver`!_
 
 In order to create TCP server object, you need first declare handler class/classes, which is/are subclass of `ITcpSocketCallback`, `ITcpServerCallback`, `IAcceptor`. The handler class/classes must override below functions:
 
@@ -100,7 +100,7 @@ bind_addr = ''  # '' if any of interface can be used, otherwise give IP address 
               # If bindAddr is omitted, then '' is used
 no_delay = True # If True, Nagle's algorithm is not used, otherwise use Nagle's Algorithm
 
-tcp_server = AsyncoreTcpServer(port, server_handler, acceptor, bind_addr, no_delay)
+tcp_server = AsyncTcpServer(port, server_handler, acceptor, bind_addr, no_delay)
 ```
 
 To send the data to the all client connected:
@@ -151,4 +151,4 @@ class EchoAcceptorHanlder(IAcceptor):
 
 This is it!
 
-_Also see [asyncoreTcpClient](https://github.com/juhgiyo/pyserver/wiki/asyncoreTcpClient/) to find out how to create a TCP client instance!_
+_Also see [asyncTcpClient](https://github.com/juhgiyo/pyserver/wiki/asyncTcpClient/) to find out how to create a TCP client instance!_
