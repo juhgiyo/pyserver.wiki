@@ -6,10 +6,10 @@ Welcome to the `pyserver` wiki!
 
 The network module contains core network modules:
 - [asyncore](https://github.com/juhgiyo/pyserver/wiki/asyncore)
-- [TCP client : asyncoreTcpClient](https://github.com/juhgiyo/pyserver/wiki/asyncoreTcpClient)
-- [TCP server : asyncoreTcpServer](https://github.com/juhgiyo/pyserver/wiki/asyncoreTcpServer)
-- [UDP server : asyncoreUdp](https://github.com/juhgiyo/pyserver/wiki/asyncoreUdp)
-- [Multicast server : asyncoreMulticast](https://github.com/juhgiyo/pyserver/wiki/asyncoreMulticast)
+- [TCP client : asyncTcpClient](https://github.com/juhgiyo/pyserver/wiki/asyncTcpClient)
+- [TCP server : asyncTcpServer](https://github.com/juhgiyo/pyserver/wiki/asyncTcpServer)
+- [UDP server : asyncUdp](https://github.com/juhgiyo/pyserver/wiki/asyncUdp)
+- [Multicast server : asyncMulticast](https://github.com/juhgiyo/pyserver/wiki/asyncMulticast)
 
 The util module contains some of the useful utility classes:
 
