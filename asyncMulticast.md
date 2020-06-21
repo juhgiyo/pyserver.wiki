@@ -29,6 +29,7 @@ class EchoMulticastHanlder(IUdpCallback):
     # called when new packet arrived
     def on_received(self, server, addr, data):
         print('Received : ' + str(data))
+        # print('Received : ' + str(data.decode())) # Python3
         server.send(addr, server.port, data)
 
     # called when packet is sent
@@ -82,6 +83,7 @@ To send a packet to the destination multicast group of '224.333.444.555:8080':
 # Must join '224.255.255.255' first
 # multicast_server.join('224.255.255.255')
 multicast_server.send('224.255.255.255', 8080, 'Hello Guys')
+# multicast_server.send('224.255.255.255', 8080, 'Hello Guys'.encode()) # Python3
 ```
 
 To stop the server:
