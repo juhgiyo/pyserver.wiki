@@ -12,7 +12,7 @@ In order to create TCP client object, you need first declare handler class as a 
 
 from pyserver.network import *
 
-class EchoSocketHanlder(ITcpSocketCallback):
+class EchoSocketHandler(ITcpSocketCallback):
     def __init__(self):
         pass
 
