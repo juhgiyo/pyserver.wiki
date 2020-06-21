@@ -20,20 +20,21 @@ class EchoSocketHandler(ITcpSocketCallback):
 
     # called when new client connected to the server
     def on_newconnection(self, sock, err):
-        print 'New connection made'
+        print('New connection made')
 
     # called when the client disconnected
     def on_disconnect(self, sock):
-        print 'Client disconnected'
+        print('Client disconnected')
 
     # called when new packet arrived from the client
     def on_received(self, sock, data):
-        print 'Received : ' + str(data)
+        print('Received : ' + str(data))
+        # print('Received : ' + str(data.decode())) # Python3
         sock.send(data)
 
     # called when packet is sent
     def on_sent(self, sock, status, data):
-        print 'Sent with status code (' + srt(status) + ')'
+        print('Sent with status code (' + srt(status) + ')')
 ```
 
 To handle server activities, a subclass of `ITcpServerCallback` must be implemented:
@@ -54,15 +55,15 @@ class EchoServerHandler(ITcpServerCallback):
 
     # called when server finished the initialization and started listening
     def on_started(self, server):
-        print 'The server is started'
+        print('The server is started')
 
     # called when new client accepted
     def on_accepted(self, server, sock):
-        print 'New socket is accepted'
+        print('New socket is accepted')
 
     # called when the server is stopped listening and disconnect all the clients
     def on_stopped(self, server):
-        print 'The server is stopped'
+        print('The server is stopped')
 ```
 
 To handle newly connected socket, a subclass of `IAcceptor` must be implemented:
@@ -108,6 +109,7 @@ To send the data to the all client connected:
 ```python
 for socket in tcp_server.get_socket_list():
     socket.send('Hello There')
+    # socket.send('Hello There'.encode()) # Python3
 ```
 
 To stop the server and close all the connected clients:
