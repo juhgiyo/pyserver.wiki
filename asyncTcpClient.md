@@ -18,20 +18,21 @@ class EchoSocketHandler(ITcpSocketCallback):
 
     # called when connected to the server
     def on_newconnection(self, sock, err):
-        print 'Connected to the server'
+        print('Connected to the server')
 
     # called when disconnected from the server
     def on_disconnect(self, sock):
-        print 'Disconnected from the server'
+        print('Disconnected from the server')
 
     # called when new packet arrived
     def on_received(self, sock, data):
-        print 'Received : ' + str(data)
+        print('Received : ' + str(data))
+        # print('Received : ' + str(data.decode())) # Python3 
         sock.send(data)
 
     # called when packet is sent
     def on_sent(self, sock, status, data):
-        print 'Sent with status code (' + str(status) + ')'
+        print('Sent with status code (' + str(status) + ')')
 ```
 
 After creating the handler class, the TCP client can be simply created as below:
@@ -48,6 +49,7 @@ To send a packet to the server:
 
 ```python
 tcp_client.send('Hello')
+# tcp_client.send('Hello'.encode()) # Python3
 ```
 
 To disconnect or close the connection:
