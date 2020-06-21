@@ -18,20 +18,21 @@ class EchoUdpHanlder(IUdpCallback):
 
     # called when UDP server is started
     def on_started(self, server):
-        print 'UDP Server is started'
+        print('UDP Server is started')
 
     # called when UDP server is stopped
     def on_stopped(self, server):
-        print 'UDP Server is stopped'
+        print('UDP Server is stopped')
 
     # called when new packet arrived
     def on_received(self, server, addr, data):
-        print 'Received : ' + str(data)
+        print('Received : ' + str(data))
+        # print('Received : ' + str(data.decode())) # Python3
         server.send(addr, server.port, data)
 
     # called when packet is sent
     def on_sent(self, server, status, data):
-        print 'Sent with status code (' + srt(status) + ')'
+        print('Sent with status code (' + srt(status) + ')')
 ```
 
 After creating the handler class, the UDP server object can be simply created as below:
@@ -48,6 +49,7 @@ To send a packet to the destination of '222.333.444.555:8080':
 
 ```python
 udp_server.send('222.333.444.555.', 8080, 'Hello There')
+# udp_server.send('222.333.444.555.', 8080, 'Hello There'.encode()) # Python3
 ```
 
 To stop the server:
