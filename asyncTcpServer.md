@@ -34,7 +34,7 @@ class EchoSocketHandler(ITcpSocketCallback):
 
     # called when packet is sent
     def on_sent(self, sock, status, data):
-        print('Sent with status code (' + srt(status) + ')')
+        print('Sent with status code (' + str(status) + ')')
 ```
 
 To handle server activities, a subclass of `ITcpServerCallback` must be implemented:
