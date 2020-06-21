@@ -14,7 +14,7 @@ To handle each socket packet transport, a subclass of `ITcpSocketCallback` must 
 
 from pyserver.network import *
 
-class EchoSocketHanlder(ITcpSocketCallback):
+class EchoSocketHandler(ITcpSocketCallback):
     def __init__(self):
         pass
 
@@ -48,7 +48,7 @@ To handle server activities, a subclass of `ITcpServerCallback` must be implemen
 
 from pyserver.network import *
 
-class EchoServerHanlder(ITcpServerCallback):
+class EchoServerHandler(ITcpServerCallback):
     def __init__(self):
         pass
 
@@ -75,7 +75,7 @@ To handle newly connected socket, a subclass of `IAcceptor` must be implemented:
 
 from pyserver.network import *
 
-class EchoAcceptorHanlder(IAcceptor):
+class EchoAcceptorHandler(IAcceptor):
     def __init__(self):
         pass
 
@@ -87,14 +87,14 @@ class EchoAcceptorHanlder(IAcceptor):
     # called when the server accepted the client and ask for the handler
     # Must return ITcpSocketCallback object
     def get_socket_callback(self):
-        return EchoSocketHanlder()
+        return EchoSocketHandler()
 ```
 
 After creating the handler class/classes, the TCP server can be simply created as below:
 
 ```python
 port = 8080
-acceptor = EchoAcceptorHanlder()
+acceptor = EchoAcceptorHandler()
 server_handler = EchoServerHandler() 
 bind_addr = ''  # '' if any of interface can be used, otherwise give IP address of the interface to use
               # If bindAddr is omitted, then '' is used
@@ -134,9 +134,9 @@ To handle every connected sockets with a single handler object then subclass of 
 
 from pyserver.network import *
 
-class EchoAcceptorHanlder(IAcceptor):
+class EchoAcceptorHandler(IAcceptor):
     def __init__(self):
-        self.handler=EchoSocketHanlder()
+        self.handler=EchoSocketHandler()
 
     # called when new client connected
     # must return boolean : True to accept the connection otherwise reject
